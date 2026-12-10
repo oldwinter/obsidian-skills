@@ -8,7 +8,7 @@ PROFILE = (ROOT / "docs" / "translation-profile.zh-CN.md").read_text(encoding="u
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 SKILLS = sorted(
     path.name
-    for path in (ROOT / "skills").iterdir()
+    for path in (ROOT / "plugins" / "obsidian" / "skills").iterdir()
     if path.is_dir() and (path / "SKILL.md").is_file()
 )
 
@@ -19,7 +19,7 @@ class SkillInventoryTests(unittest.TestCase):
         for name in SKILLS:
             self.assertIn(name, PROFILE, f"{name} missing from translation profile")
             self.assertIn(
-                f"[{name}](skills/{name})",
+                f"[{name}](plugins/obsidian/skills/{name})",
                 README,
                 f"{name} missing from README skill table",
             )
@@ -29,7 +29,9 @@ class SkillInventoryTests(unittest.TestCase):
         self.assertEqual(int(count.group(1)), len(SKILLS))
 
         table_names = re.findall(
-            r"^\| \[([^\]]+)\]\(skills/\1\)", README, flags=re.MULTILINE
+            r"^\| \[([^\]]+)\]\(plugins/obsidian/skills/\1\)",
+            README,
+            flags=re.MULTILINE,
         )
         self.assertEqual(sorted(table_names), SKILLS)
 

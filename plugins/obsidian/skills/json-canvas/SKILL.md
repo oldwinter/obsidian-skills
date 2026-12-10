@@ -9,7 +9,7 @@ description: Create and edit JSON Canvas files (.canvas) with nodes, edges, grou
 
 这是 `json-canvas` 的中文 runtime 入口。
 
-中文 Obsidian 请求命中本 skill 时，先确认文件类型和目标操作，再按下方上游流程执行。输出说明使用简体中文；wikilink、embed、callout、property、filter、formula、CLI 参数、schema、路径、URL 和代码保持原样。
+中文 Obsidian 请求命中本 skill 时，先确认文件类型和目标操作，再按下方上游流程执行。输出说明使用简体中文；wikilink、embed、callout、property、filter、formula、CLI 参数、schema、路径、URL 和代码保持原样。ID 使用上游要求的 16 位十六进制字符串。颜色优先用预设 `"1"`–`"6"`，固定品牌色才用 hex。
 
 ## File Structure
 
@@ -30,7 +30,7 @@ A canvas file (`.canvas`) contains two top-level arrays following the [JSON Canv
 ### 1. Create a New Canvas
 
 1. Create a `.canvas` file with the base structure `{"nodes": [], "edges": []}`
-2. Generate an ID string that is unique across all nodes and edges
+2. Generate unique 16-character hex IDs for each node (e.g., `"6f0ad84f44ce9c17"`)
 3. Add nodes with required fields: `id`, `type`, `x`, `y`, `width`, `height`
 4. Add edges referencing valid node IDs via `fromNode` and `toNode`
 5. **Validate**: Parse the JSON to confirm it is valid. Verify all `fromNode`/`toNode` values exist in the nodes array
@@ -70,13 +70,13 @@ Nodes are objects placed on the canvas. Array order determines z-index: first no
 
 | Attribute | Required | Type | Description |
 |-----------|----------|------|-------------|
-| `id` | Yes | string | Unique string identifier |
+| `id` | Yes | string | Unique 16-char hex identifier |
 | `type` | Yes | string | `text`, `file`, `link`, or `group` |
 | `x` | Yes | integer | X position in pixels |
 | `y` | Yes | integer | Y position in pixels |
 | `width` | Yes | integer | Width in pixels |
 | `height` | Yes | integer | Height in pixels |
-| `color` | No | canvasColor | Preset `"1"`-`"6"` (preferred) or a brand hex |
+| `color` | No | canvasColor | Preset `"1"`-`"6"` or hex (e.g., `"#FF0000"`) |
 
 ### Text Nodes
 
@@ -98,12 +98,18 @@ Nodes are objects placed on the canvas. Array order determines z-index: first no
 
 **Newline pitfall**: Use `\n` for line breaks in JSON strings. Do **not** use the literal `\\n` -- Obsidian renders that as the characters `\` and `n`.
 
+**Quote escaping pitfall**: Double quotes inside `text` content must be escaped as `\"`. For example, the text `公司的"外交官"` must be stored as `"text": "公司的\"外交官\""`. Unescaped quotes break the JSON parse and the canvas will fail to render. When generating canvas JSON programmatically, always use a JSON serializer rather than manual string concatenation.
+
+Write `.canvas` files directly. Don't create them with `obsidian create content=`, which turns every `\n` into a raw newline and breaks the JSON.
+
 ### File Nodes
 
 | Attribute | Required | Type | Description |
 |-----------|----------|------|-------------|
 | `file` | Yes | string | Path to file within the system |
 | `subpath` | No | string | Link to heading or block (starts with `#`) |
+
+**File path escaping**: If a file name contains double quotes, they must be escaped as `\"` in the JSON string. For example, a file named `My "Notes".md` should be referenced as `"file": "My \"Notes\".md"`.
 
 ```json
 {
@@ -188,22 +194,22 @@ Edges connect nodes via `fromNode` and `toNode` IDs.
 
 ## Colors
 
-Prefer preset `"1"`–`"6"`. These follow the Obsidian theme, so neighboring nodes stay visually consistent. Use a hex string only for a brand color that must stay fixed across themes.
+The `canvasColor` type accepts either a hex string or a preset number:
 
-| Preset | Color | Obsidian default |
-|--------|-------|------------------|
-| `"1"` | Red | `#fb464c` |
-| `"2"` | Orange | `#e9973f` |
-| `"3"` | Yellow | `#e0de71` |
-| `"4"` | Green | `#44cf6e` |
-| `"5"` | Cyan | `#53dfdd` |
-| `"6"` | Purple | `#a882ff` |
+| Preset | Color |
+|--------|-------|
+| `"1"` | Red |
+| `"2"` | Orange |
+| `"3"` | Yellow |
+| `"4"` | Green |
+| `"5"` | Cyan |
+| `"6"` | Purple |
 
-Do not invent a nearby red when you mean preset `"1"` — a raw hex block will not match themed neighbors.
+Preset color values are intentionally undefined -- applications use their own brand colors.
 
 ## ID Generation
 
-The JSON Canvas specification accepts any unique string. A 16-character lowercase hexadecimal value is a convenient option, but it is not required:
+Generate 16-character lowercase hexadecimal strings (64-bit random value):
 
 ```
 "6f0ad84f44ce9c17"
@@ -217,13 +223,15 @@ The JSON Canvas specification accepts any unique string. A 16-character lowercas
 - Space nodes 50-100px apart; leave 20-50px padding inside groups
 - Align to grid (multiples of 10 or 20) for cleaner layouts
 
-| Node Type | Suggested Width | Suggested Height |
-|-----------|-----------------|------------------|
-| Small text | 200-300 | 80-150 |
-| Medium text | 300-450 | 150-300 |
-| Large text | 400-600 | 300-500 |
-| File preview | 300-500 | 200-400 |
-| Link preview | 250-400 | 100-200 |
+| Node Type | Suggested Width | Suggested Height | CJK Width (1.5x) |
+|-----------|-----------------|------------------|-------------------|
+| Small text | 200-300 | 80-150 | 300-450 |
+| Medium text | 300-450 | 150-300 | 450-675 |
+| Large text | 400-600 | 300-500 | 600-900 |
+| File preview | 300-500 | 200-400 | 450-750 |
+| Link preview | 250-400 | 100-200 | 375-600 |
+
+**CJK text sizing**: CJK characters (Chinese, Japanese, Korean) are wider than Latin characters. For content primarily in CJK languages, multiply the suggested width by ~1.5× to avoid cramped layouts and awkward line breaks.
 
 ## Validation Checklist
 
@@ -235,8 +243,9 @@ After creating or editing a canvas file, verify:
 4. `type` is one of: `text`, `file`, `link`, `group`
 5. `fromSide`/`toSide` values are one of: `top`, `right`, `bottom`, `left`
 6. `fromEnd`/`toEnd` values are one of: `none`, `arrow`
-7. Color presets are `"1"` through `"6"`; hex only for a fixed brand color
-8. JSON is valid and parseable
+7. Color presets are `"1"` through `"6"` or valid hex (e.g., `"#FF0000"`)
+8. Double quotes in `text` and `file` values are properly escaped as `\"`
+9. JSON is valid and parseable
 
 If validation fails, check for duplicate IDs, dangling edge references, or malformed JSON strings (especially unescaped newlines in text content).
 

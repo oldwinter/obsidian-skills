@@ -24,7 +24,8 @@ class ReadmeInstallTests(unittest.TestCase):
         install = re.findall(r"/plugin install obsidian@obsidian-skills", README)
         self.assertEqual(len(marketplace), 1, marketplace)
         self.assertEqual(len(install), 1, install)
-        self.assertIn("skills/", README)
+        self.assertIn("plugins/obsidian/skills/", README)
+        self.assertNotIn("obsidianmd/obsidian-skills", README)
         self.assertNotIn("npx skills add git@github.com:oldwinter/obsidian-skills.git\n", README)
 
 

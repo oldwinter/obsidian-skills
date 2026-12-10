@@ -1,16 +1,16 @@
 {
   "name": "obsidian-skills",
+  "description": "Obsidian skills with Chinese runtime guidance for obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, obsidian-headless, defuddle, and knap workflows.",
   "owner": {
-    "name": "Steph Ango",
-    "url": "https://stephango.com/"
+    "name": "Obsidian",
+    "url": "https://obsidian.md/"
   },
-  "description": "Obsidian skills with Chinese runtime guidance for obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, defuddle, and knap workflows.",
   "plugins": [
     {
       "name": "obsidian",
-      "source": "./",
-      "description": "Create and edit Obsidian vault files with obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, defuddle, and knap.",
-      "version": "1.0.2"
+      "source": "./plugins/obsidian",
+      "description": "Work with local Obsidian vaults using the Obsidian CLI and skills for Markdown, Bases, Canvas, Sync and Publish, web extraction, and templates.",
+      "version": "1.2.3"
     }
   ]
 }

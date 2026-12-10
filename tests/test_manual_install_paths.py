@@ -7,13 +7,11 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 class ManualInstallPathTests(unittest.TestCase):
-    def test_claude_path_is_vault_local(self) -> None:
+    def test_manual_install_uses_plugin_skill_directories(self) -> None:
+        self.assertIn("`plugins/obsidian/skills/`", README)
+        self.assertIn("~/.copilot/skills/", README)
         self.assertNotIn("`/.claude`", README)
-        self.assertIn("<vault>/.claude/skills/<skill-name>/SKILL.md", README)
-
-    def test_codex_copy_has_no_extra_skills_wrapper(self) -> None:
-        self.assertIn("cp -R skills/. ~/.codex/skills/", README)
-        self.assertIn("~/.codex/skills/<skill-name>/SKILL.md", README)
+        self.assertNotIn("cp -R skills/.", README)
 
 
 if __name__ == "__main__":

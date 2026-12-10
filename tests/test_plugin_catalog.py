@@ -4,11 +4,15 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+PLUGIN = json.loads(
+    (ROOT / "plugins" / "obsidian" / ".claude-plugin" / "plugin.json").read_text(
+        encoding="utf-8"
+    )
+)
 MARKET = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
 SKILLS = sorted(
     path.name
-    for path in (ROOT / "skills").iterdir()
+    for path in (ROOT / "plugins" / "obsidian" / "skills").iterdir()
     if path.is_dir() and (path / "SKILL.md").is_file()
 )
 

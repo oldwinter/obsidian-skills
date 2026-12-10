@@ -4,16 +4,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = (ROOT / "skills" / "json-canvas" / "SKILL.md").read_text(encoding="utf-8")
+SKILL = (ROOT / "plugins" / "obsidian" / "skills" / "json-canvas" / "SKILL.md").read_text(encoding="utf-8")
 
 
 class CanvasIdTests(unittest.TestCase):
-    def test_skill_accepts_every_unique_string_id(self) -> None:
-        self.assertIn("unique string", SKILL.lower())
-        self.assertIsNone(
-            re.search(r"unique 16-(?:character|char)", SKILL, flags=re.IGNORECASE)
-        )
-        self.assertIn("not required", SKILL.lower())
+    def test_skill_requires_unique_16_character_hex_ids(self) -> None:
+        self.assertRegex(SKILL, r"unique 16-character hex IDs")
+        self.assertIn("`id` | Yes | string | Unique 16-char hex identifier", SKILL)
+        self.assertIn("Generate 16-character lowercase hexadecimal strings", SKILL)
 
 
 if __name__ == "__main__":

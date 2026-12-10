@@ -5,8 +5,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = (ROOT / "skills" / "json-canvas" / "SKILL.md").read_text(encoding="utf-8")
-EXAMPLES = (ROOT / "skills" / "json-canvas" / "references" / "EXAMPLES.md").read_text(
+SKILL = (ROOT / "plugins" / "obsidian" / "skills" / "json-canvas" / "SKILL.md").read_text(encoding="utf-8")
+EXAMPLES = (ROOT / "plugins" / "obsidian" / "skills" / "json-canvas" / "references" / "EXAMPLES.md").read_text(
     encoding="utf-8"
 )
 
@@ -33,18 +33,17 @@ def example_colors(markdown: str) -> list[str]:
 
 class CanvasColorTests(unittest.TestCase):
     def test_skill_documents_obsidian_presets_without_pure_red(self) -> None:
-        self.assertIsNone(
-            re.search(r"#ff0000", SKILL, flags=re.IGNORECASE),
-            "SKILL.md should not teach #FF0000",
-        )
-        for hex_value in DEFAULT_HEX.values():
-            self.assertIn(hex_value, SKILL)
+        self.assertRegex(SKILL, r'hex \(e\.g\., `"#FF0000"`\)')
+        self.assertNotIn("#fb464c", SKILL)
 
-    def test_examples_use_preset_colors_only(self) -> None:
+    def test_examples_use_preset_or_hex_colors(self) -> None:
         colors = example_colors(EXAMPLES)
         self.assertGreater(len(colors), 0)
         for color in colors:
-            self.assertIn(color, PRESETS, f"example color {color!r} is not a preset")
+            self.assertTrue(
+                color in PRESETS or re.fullmatch(r"#[0-9A-Fa-f]{6}", color),
+                f"example color {color!r} is neither a preset nor hex",
+            )
 
 
 if __name__ == "__main__":
