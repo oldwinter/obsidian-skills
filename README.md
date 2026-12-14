@@ -4,7 +4,7 @@ These skills follow the [Agent Skills specification](https://agentskills.io/spec
 
 ## Installation
 
-Obsidian is an official plugin for Claude, ChatGPT, Dots, Cursor, Grok Bot, Hermes, and Kiro. Most other agents can install the skills from GitHub.
+Obsidian is an official plugin for Claude, ChatGPT, Dots, Antigravity, Cursor, Grok Bot, Hermes, and Kiro. Most other agents can install the skills from GitHub.
 
 ### Claude
 
@@ -40,10 +40,10 @@ Then install Obsidian from the plugin directory in Codex or the ChatGPT desktop 
 
 ### Antigravity
 
-In the Antigravity CLI, run:
+Install [Obsidian](https://antigravity.google/docs/marketplace/?plugin=obsidian#browse-marketplace-plugins) from the Antigravity Marketplace, or run:
 
 ```sh
-agy plugin install https://github.com/obsidianmd/obsidian-skills
+agy plugin install obsidian@antigravity-plugins-partners
 ```
 
 ### Grok Bot
