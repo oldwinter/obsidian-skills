@@ -333,6 +333,28 @@ Sort options depend on the property type:
 
 You can sort by any property including formulas (`formula.my_formula`), file properties (`file.mtime`), and note properties.
 
+## Custom Summary Formulas
+
+In a summary formula, `values` is the list of values for the mapped property across the view's results. The formula returns a single value. Define it by name in the top-level `summaries`, then map a displayed property to that name in the view's `summaries`.
+
+This table shows the mean size of Markdown files in its `file.size` footer, rounded to three decimal places.
+
+```yaml
+filters: 'file.ext == "md"'
+summaries:
+  mean_size: 'values.mean().round(3)'
+views:
+  - type: table
+    name: "Note sizes"
+    order:
+      - file.name
+      - file.size
+    summaries:
+      file.size: mean_size
+```
+
+Open the base in Obsidian and verify the expected number in the footer. If the footer is missing or unexpected, check the view's summary name and look for formula errors in the status bar.
+
 ## Default Summary Formulas
 
 | Name | Input Type | Description |
