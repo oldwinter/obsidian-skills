@@ -1,10 +1,10 @@
 Agent Skills for use with Obsidian.
 
-These skills follow the [Agent Skills specification](https://agentskills.io/specification), so they work with any agent that supports skills, including Claude Code, Claude, ChatGPT, Antigravity, Cursor, GitHub Copilot, Grok Bot, Hermes Agent, Kiro, Muse, OpenCode, and [many more](https://agentskills.io/clients).
+These skills follow the [Agent Skills specification](https://agentskills.io/specification), so they work with any agent that supports skills, including Claude Code, Claude, ChatGPT, Antigravity, Cursor, GitHub Copilot, Grok Bot, Hermes Agent, Kiro, Muse, OpenClaw, OpenCode, and [many more](https://agentskills.io/clients).
 
 ## Installation
 
-Obsidian is an official plugin for Claude, ChatGPT, Dots, Antigravity, Cursor, Grok Bot, Hermes, and Kiro. Most other agents can install the skills from GitHub.
+Obsidian is an official plugin for Claude, ChatGPT, Dots, Antigravity, Cursor, Grok Bot, Hermes, Kiro, and OpenClaw. Most other agents can install the skills from GitHub.
 
 ### Claude
 
@@ -74,6 +74,14 @@ hermes plugins install obsidian
 kiro-cli powers install obsidian
 ```
 
+### OpenClaw
+
+Install [Obsidian](https://clawhub.ai/obsidian/plugins/obsidian) from ClawHub with the OpenClaw CLI:
+
+```sh
+openclaw plugins install @obsidian/obsidian
+```
+
 ### GitHub Copilot, OpenCode, and other agents
 
 Install with [npx skills](https://github.com/vercel-labs/skills), which asks which agents to install into:
@@ -95,6 +103,8 @@ Update the plugin version in every manifest with:
 The script also accepts `major`, `minor`, or an explicit version like `1.1.0`.
 
 Gemini CLI installs from the latest GitHub release, so publish a release for each version, tagged with the version number. The `Gemini release archive` workflow then attaches `obsidian-gemini.tar.gz`, which has real copies of the skills. Don't attach other files to a release, because Gemini CLI only picks a file when there's exactly one; otherwise it falls back to the source archive, which has no Gemini manifest. To build the archive locally, run `./scripts/package-gemini.sh`.
+
+The `ClawHub release` workflow publishes the tagged plugin to ClawHub when you publish a GitHub release. To publish an existing release, run the workflow manually and enter its tag.
 
 ## Skills
 
