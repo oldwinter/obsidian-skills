@@ -110,10 +110,16 @@ filters:
         - file.inFolder("Required Reading")
 ```
 
-### Filter Operators
+### Operators
 
 | Operator | Description |
 |----------|-------------|
+| `+` | plus |
+| `-` | minus |
+| `*` | multiply |
+| `/` | divide |
+| `%` | modulo |
+| `( )` | parenthesis |
 | `==` | equals |
 | `!=` | not equal |
 | `>` | greater than |
@@ -520,7 +526,14 @@ When embedded inline this way, the `this` keyword refers to the containing note,
 
 ### YAML Syntax Errors
 
-**Unquoted special characters**: Strings containing `:`, `{`, `}`, `[`, `]`, `,`, `&`, `*`, `#`, `?`, `|`, `-`, `<`, `>`, `=`, `%`, `@`, `` ` ``, `!` must be quoted.
+**Unquoted special characters**: A plain (unquoted) value breaks when it:
+
+- contains `: ` (a colon and a space) or ends with `:`
+- contains ` #` (a space and a hash)
+- starts with `- ` or `? `
+- starts with one of `[`, `]`, `{`, `}`, `,`, `&`, `*`, `#`, `|`, `>`, `'`, `"`, `%`, `@`, `` ` ``, `!`
+
+The same characters in the middle of a value are fine: `Q&A`, `50%`, `x,y` and `a=b` all parse as plain text. When in doubt, quote the value.
 
 ```yaml
 # WRONG - colon in unquoted string
