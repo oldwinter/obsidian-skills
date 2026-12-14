@@ -24,6 +24,8 @@ In Hermes Agent, install [Obsidian from the Hermes Marketplace](https://hermes-a
 
 In Kiro, run `kiro-cli powers install obsidian`.
 
+In OpenClaw, install [Obsidian from ClawHub](https://clawhub.ai/obsidian/plugins/obsidian) or run `openclaw plugins install @obsidian/obsidian`.
+
 ## Requirements
 
 The CLI skill runs the `obsidian` command, which needs the Obsidian desktop app installed, running, and with the CLI turned on. See https://help.obsidian.md/cli for setup. It needs a host that can run local commands, such as Claude Code, Codex, Cursor, or a desktop app session on your computer.
