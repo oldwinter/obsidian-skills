@@ -83,6 +83,8 @@ obsidian backlinks file="My Note"
 
 Use `rename` and `move`, not filesystem `mv` or `obsidian eval`, so Obsidian can update links to the file. If other notes link to it and Settings → Files and links → Automatically update internal links is off, Obsidian asks in a dialog and the command waits until someone answers. `delete` moves the file to the trash; don't pass `permanent` unless the user asks for it. Prefer `create` and `append` over `eval` for writing note bodies.
 
+Templates and daily notes follow the vault's settings: `templates` lists templates, `create template=` fills one, `daily` opens or creates today's note in the daily notes folder, and `daily:path` prints where it goes. `create name=` puts a note in the vault root, not the default location for new notes, so pass `path=` with a folder when the user expects one.
+
 Use `total` on list commands to get a count.
 
 **Output options placement:** `--copy`, `--json`, `--md`, `--tsv`, and `--csv` only work **after** the command name. Putting them before the command (or before `vault=`) fails — often as `Command "--copy" not found` — because the first token is treated as the command. Prefer `vault=` first when used; put double-dash options last:
