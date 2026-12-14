@@ -353,7 +353,7 @@ views:
       file.size: mean_size
 ```
 
-Open the base in Obsidian and verify the expected number in the footer. If the footer is missing or unexpected, check the view's summary name and look for formula errors in the status bar.
+If the footer is empty, check that the name in the view's `summaries` matches the top-level one.
 
 ## Default Summary Formulas
 
@@ -548,11 +548,11 @@ When embedded inline this way, the `this` keyword refers to the containing note,
 
 ### YAML Syntax Errors
 
-**Unquoted special characters**: A plain (unquoted) value breaks when it:
+**Unquoted special characters**: A plain (unquoted) value fails to parse or silently changes when it:
 
 - contains `: ` (a colon and a space) or ends with `:`
-- contains ` #` (a space and a hash)
-- starts with `- ` or `? `
+- contains ` #` (a space and a hash), which starts a comment, so `Draft #2` becomes `Draft`
+- is just `-`, `?` or `:`, or starts with `- `, `? ` or `: `
 - starts with one of `[`, `]`, `{`, `}`, `,`, `&`, `*`, `#`, `|`, `>`, `'`, `"`, `%`, `@`, `` ` ``, `!`
 
 The same characters in the middle of a value are fine: `Q&A`, `50%`, `x,y` and `a=b` all parse as plain text. When in doubt, quote the value.
