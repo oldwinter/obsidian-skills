@@ -12,7 +12,7 @@ In Claude, add [Obsidian from the plugin directory](https://claude.ai/customize/
 
 In ChatGPT, Codex, or Dots, install [Obsidian from the plugin directory](https://chatgpt.com/plugins/plugins_6aee4fde227881919d61b034b1c31096).
 
-In Antigravity, run `agy plugin install https://github.com/obsidianmd/obsidian-skills`.
+In Antigravity, install [Obsidian from the Antigravity Marketplace](https://antigravity.google/docs/marketplace/?plugin=obsidian#browse-marketplace-plugins) or run `agy plugin install obsidian@antigravity-plugins-partners`.
 
 In Grok Bot, add [Obsidian for Grok Bot](https://x.ai/bot/plugin/88871845).
 
@@ -23,6 +23,8 @@ In Cursor, install [Obsidian from the Cursor Marketplace](https://cursor.com/mar
 In Hermes Agent, install [Obsidian from the Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace/obsidian) or run `hermes plugins install obsidian`.
 
 In Kiro, run `kiro-cli powers install obsidian`.
+
+In OpenClaw, install [Obsidian from ClawHub](https://clawhub.ai/obsidian/plugins/obsidian) or run `openclaw plugins install @obsidian/obsidian`.
 
 ## Requirements
 
